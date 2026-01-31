@@ -1,0 +1,61 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          app: "prometheus"
+
+  # Eureka Server
+  - job_name: "EurekaServer"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["localhost:8761"]
+        labels:
+          app: "eureka-server"
+
+  # PartnerService
+  - job_name: "TransactionService"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["localhost:8180"]
+        labels:
+          app: "TransactionService"
+
+  # SimplifyMoneyService
+  - job_name: "SimplifyMoneyService"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["localhost:8290"]
+        labels:
+          app: "simplify-money-service"
+
+  # Another service on 8080
+  - job_name: "PartnerService"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["localhost:8080"]
+        labels:
+          app: "PartnerService"
+
+  # Another service on 8765
+  - job_name: "Gateway"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["localhost:8765"]
+        labels:
+          app: "Gateway"
